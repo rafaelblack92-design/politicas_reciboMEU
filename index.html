@@ -632,6 +632,52 @@
         border: 1px solid #DDDDDD;
       }
     }
+
+        .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 30;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: none;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, rgba(0, 0, 0, 0.2));
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, filter 0.15s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      filter: brightness(0.92);
+      transform: translateY(-2px);
+    }
+
+    .back-to-top:active {
+      transform: scale(0.95);
+    }
+
+    @media print {
+      .back-to-top {
+        display: none;
+      }
+    }
+    
   </style>
 </head>
 <body>
@@ -903,6 +949,10 @@
     <p>&copy; 2026 Recibo MEU — Desenvolvido por Rafael Sales Lins. Todos os direitos reservados.</p>
   </footer>
 
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    &#8593;
+  </button>
+
   <script>
     (function () {
       const root = document.documentElement;
@@ -931,6 +981,23 @@
 
       media.addEventListener("change", syncButton);
       syncButton();
+      
+      const backToTop = document.getElementById("backToTop");
+
+      function toggleBackToTop() {
+        if (window.scrollY > 320) {
+          backToTop.classList.add("visible");
+        } else {
+          backToTop.classList.remove("visible");
+        }
+      }
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      window.addEventListener("scroll", toggleBackToTop, { passive: true });
+      toggleBackToTop();
     })();
   </script>
 </body>
