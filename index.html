@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1565C0" />
   <title>Política de Privacidade — Recibo MEU</title>
-  <meta name="description" content="Política de Privacidade do aplicativo Recibo MEU para Android. Arquitetura 100% offline-first com criptografia local AES-256-GCM." />
+  <meta name="description" content="Política de Privacidade do aplicativo Recibo MEU para Android. Arquitetura 100% offline-first com criptografia local AES-256-GCM e SQLCipher." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 288 288'%3E%3Cpath fill='%231565C0' d='M144,16 A128,128 0 1,0 144,272 A128,128 0 1,0 144,16 Z'/%3E%3Cpath fill='%23FFFFFF' d='M84,64 L104,78 L124,64 L144,78 L144,210 L124,224 L104,210 L84,224 Z'/%3E%3Cpath fill='%23C2FBFF' d='M144,78 L164,64 L184,78 L204,64 L204,224 L184,210 L164,224 L144,210 Z'/%3E%3Cpath fill='%2371E2F0' d='M100,98 H144 V116 H100 Z'/%3E%3Cpath fill='%235488A8' d='M144,98 H188 V116 H144 Z'/%3E%3Cpath fill='%23366796' d='M100,130 H144 V140 H100 Z M100,150 H144 V160 H100 Z M100,170 H144 V180 H100 Z'/%3E%3Cpath fill='%23121149' d='M172,130 H188 V140 H172 Z M172,150 H188 V160 H172 Z M172,170 H188 V180 H172 Z'/%3E%3C/svg%3E" />
   <style>
     /* Paleta oficial do Recibo MEU (ui/theme/Color.kt — Material Design 3) */
@@ -36,9 +36,10 @@
       --hero-start: #0D47A1;
       --hero-mid: #1565C0;
       --hero-end: #00796B;
-      --shadow-card: 0 2px 10px rgba(21, 101, 192, 0.06), 0 8px 24px rgba(24, 28, 34, 0.05);
+      --shadow-card: 0 2px 10px rgba(21, 101, 192, 0.05), 0 8px 24px rgba(24, 28, 34, 0.04);
       --radius-card: 18px;
       --radius-pill: 999px;
+      --topbar-h: 58px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -116,27 +117,36 @@
       font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--on-bg);
-      line-height: 1.68;
+      line-height: 1.72;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Barra superior fixa inspirada na TopAppBar do Recibo MEU */
+    svg.icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Barra superior fixa + linha de progresso de leitura */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
     }
 
     .topbar-inner {
-      max-width: 860px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 18px;
+      min-height: var(--topbar-h);
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,8 +160,9 @@
       text-decoration: none;
       color: var(--on-surface);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: -0.01em;
+      min-width: 0;
     }
 
     .brand-logo-sm {
@@ -168,10 +179,17 @@
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--on-surface-variant);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
-    .theme-btn {
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -179,30 +197,47 @@
       color: var(--on-surface);
       border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
       border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    .theme-btn:hover {
+    .action-btn:hover {
       background: var(--primary-container);
       color: var(--on-primary-container);
     }
 
-    .theme-btn:active {
+    .action-btn:active {
       transform: scale(0.97);
     }
 
-    /* Cabeçalho Hero com gradiente azul/teal oficial e logo do app */
+    .action-btn svg.icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .reading-track {
+      height: 3px;
+      width: 100%;
+      background: color-mix(in srgb, var(--outline) 30%, transparent);
+    }
+
+    .reading-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      transition: width 0.08s linear;
+    }
+
+    /* Cabeçalho Hero com gradiente oficial e borda serrilhada de recibo */
     .hero {
       position: relative;
       background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 62%, var(--hero-end) 100%);
       color: #FFFFFF;
-      padding: 40px 20px 68px;
-      text-align: center;
-      overflow: hidden;
+      padding: 36px 20px 54px;
+      overflow-x: clip;
     }
 
     .hero::before {
@@ -210,109 +245,267 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 18% 20%, rgba(194, 251, 255, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(129, 199, 132, 0.18), transparent 45%);
+        radial-gradient(circle at 14% 20%, rgba(194, 251, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(129, 199, 132, 0.18), transparent 44%);
       pointer-events: none;
     }
 
-    /* Detalhe sutil serrilhado na base do hero lembrando a borda de um recibo */
     .hero-receipt-edge {
       position: absolute;
       bottom: -1px;
       left: 0;
       right: 0;
-      height: 14px;
+      height: 13px;
       background-image: linear-gradient(135deg, transparent 50%, var(--bg) 50%),
                         linear-gradient(225deg, transparent 50%, var(--bg) 50%);
-      background-size: 20px 14px;
+      background-size: 20px 13px;
       background-repeat: repeat-x;
     }
 
     .hero-inner {
       position: relative;
-      max-width: 780px;
+      max-width: 1080px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex: 1 1 540px;
     }
 
     .app-icon-wrap {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 16px;
-      border-radius: 22px;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
       background: #1565C0;
-      box-shadow: 0 10px 28px rgba(6, 46, 111, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 28px rgba(6, 46, 111, 0.45), 0 0 0 3px rgba(255, 255, 255, 0.2);
       overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.6vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.18;
+      line-height: 1.15;
     }
 
     .hero p {
-      margin: 0 auto;
+      margin: 0;
       max-width: 620px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: rgba(255, 255, 255, 0.92);
     }
 
     .trust-pills {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #FFFFFF;
     }
 
-    .meta-bar {
-      margin-top: 16px;
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.84);
+    .pill svg.icon {
+      width: 14px;
+      height: 14px;
     }
 
-    /* Container principal estilo ElevatedCard do Material 3 */
-    .container {
-      max-width: 860px;
-      margin: -26px auto 48px;
-      padding: 0 16px;
-      position: relative;
-      z-index: 2;
+    .hero-meta-box {
+      background: rgba(6, 46, 111, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.65;
+      flex-shrink: 0;
     }
 
-    .stack {
+    .hero-meta-box div strong {
+      color: #FFFFFF;
+    }
+
+    /* Faixa horizontal fixa no mobile (< 900px) */
+    .mobile-toc {
+      display: none;
+      position: sticky;
+      top: calc(var(--topbar-h) + 3px);
+      z-index: 25;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+    }
+
+    .mobile-toc-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+
+    .mobile-toc-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-toc a {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mobile-toc a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    /* Layout Editorial em 2 Colunas (Sidebar Sticky + Conteúdo) */
+    .page-layout {
+      max-width: 1120px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--topbar-h) + 24px);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .m3-card {
+    .sidebar-panel {
       background: var(--surface);
       border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      padding: clamp(20px, 3.5vw, 32px);
+      padding: 16px 12px;
     }
 
-    /* Destaque verde (GreenSecondary do app) */
+    .sidebar-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 10px 10px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid transparent;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--surface-variant);
+      color: var(--on-surface);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .sidebar-top-link {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    .sidebar-top-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .sidebar-top-link a:hover {
+      background: var(--surface-variant);
+    }
+
+    .sidebar-trust {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .sidebar-trust-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Coluna de Leitura Editorial */
+    .editorial-content {
+      min-width: 0;
+      max-width: 760px;
+    }
+
     .summary-card {
       background: var(--secondary-container);
       color: var(--on-secondary-container);
@@ -322,6 +515,7 @@
       display: flex;
       gap: 14px;
       align-items: flex-start;
+      margin-bottom: 32px;
     }
 
     .summary-icon {
@@ -333,8 +527,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
       flex-shrink: 0;
+    }
+
+    .summary-icon svg.icon {
+      width: 22px;
+      height: 22px;
     }
 
     .summary-card strong {
@@ -349,59 +547,21 @@
       color: var(--on-secondary-container);
     }
 
-    /* Índice estilo chips navegáveis */
-    .section-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin: 0 0 10px 4px;
-    }
-
-    nav.toc-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    nav.toc-grid a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-variant);
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.87rem;
-      font-weight: 500;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    nav.toc-grid a:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
-    }
-
-    /* Seções da política com ícones tonais Material 3 */
     .policy-section {
-      scroll-margin-top: 76px;
+      scroll-margin-top: calc(var(--topbar-h) + 28px);
+      padding-bottom: 28px;
     }
 
     .policy-section + .policy-section {
-      margin-top: 28px;
-      padding-top: 26px;
-      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding-top: 28px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
     }
 
     .sec-head {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .sec-badge {
@@ -411,10 +571,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
       flex-shrink: 0;
       background: var(--primary-container);
       color: var(--on-primary-container);
+    }
+
+    .sec-badge svg.icon {
+      width: 20px;
+      height: 20px;
     }
 
     .sec-badge.green {
@@ -429,21 +593,22 @@
 
     h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--on-surface);
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     h3 {
       font-size: 1rem;
       font-weight: 700;
-      margin: 16px 0 6px;
+      margin: 18px 0 6px;
       color: var(--primary);
     }
 
     p {
-      margin: 0 0 11px;
+      margin: 0 0 12px;
       color: var(--on-surface);
     }
 
@@ -452,46 +617,47 @@
     }
 
     ul {
-      margin: 6px 0 12px;
+      margin: 6px 0 14px;
       padding-left: 20px;
     }
 
     li {
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       color: var(--on-surface);
     }
 
     .muted {
       color: var(--on-surface-variant);
-      font-size: 0.93rem;
+      font-size: 0.94rem;
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .info-tile {
-      background: var(--surface-variant);
+      background: var(--surface);
       border-radius: 14px;
-      padding: 14px 16px;
-      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding: 15px 16px;
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      box-shadow: var(--shadow-card);
     }
 
     .info-tile .label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--primary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .info-tile .value {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--on-surface);
       line-height: 1.5;
     }
@@ -499,18 +665,20 @@
     .security-list {
       list-style: none;
       padding: 0;
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       display: grid;
       gap: 10px;
     }
 
     .security-list li {
       margin: 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-variant);
-      border-left: 3px solid var(--primary);
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      border-left: 4px solid var(--primary);
       font-size: 0.95rem;
+      box-shadow: var(--shadow-card);
     }
 
     .security-list li.accent-green {
@@ -521,11 +689,59 @@
       border-left-color: var(--tertiary);
     }
 
+    /* Resumo técnico colapsável opcional para leitura rápida */
+    .tech-details {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .tech-details summary {
+      list-style: none;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .tech-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tech-details summary:hover {
+      background: color-mix(in srgb, var(--primary-container) 35%, transparent);
+    }
+
+    .tech-details .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .tech-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .tech-details-body {
+      padding: 12px 16px 14px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 6px;
+    }
+
     .contact-card {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 22px 24px;
       margin-top: 14px;
       border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
     }
@@ -549,6 +765,13 @@
       font-weight: 700;
     }
 
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
     .btn-email,
     .contact-card a.btn-email {
       display: inline-flex;
@@ -556,11 +779,10 @@
       gap: 8px;
       background-color: var(--primary);
       color: var(--on-primary);
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-top: 10px;
+      font-size: 0.93rem;
       text-decoration: none;
       box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 30%, transparent);
       transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
@@ -571,24 +793,41 @@
       filter: brightness(0.92);
       transform: translateY(-1px);
       text-decoration: none;
-      box-shadow: 0 5px 14px color-mix(in srgb, var(--primary) 38%, transparent);
     }
 
-    .btn-email:active,
-    .contact-card a.btn-email:active {
-      transform: translateY(0);
+    .btn-copy-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy-inline:hover {
+      background: var(--surface-variant);
+    }
+
+    .btn-copy-inline:active {
+      transform: scale(0.97);
     }
 
     .contact-hint {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.86rem;
-      opacity: 0.85;
+      opacity: 0.88;
       line-height: 1.5;
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86em;
+      font-size: 0.85em;
       background: color-mix(in srgb, var(--primary-container) 55%, var(--surface-variant));
       color: var(--on-surface);
       padding: 2px 6px;
@@ -596,65 +835,39 @@
     }
 
     footer {
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
       text-align: center;
       color: var(--on-surface-variant);
       font-size: 0.86rem;
-      padding: 8px 16px 40px;
+      padding: 24px 16px 42px;
     }
 
-    @media (max-width: 560px) {
-      .summary-card {
-        flex-direction: column;
-      }
-      .topbar-inner {
-        padding: 10px 14px;
-      }
-    }
-
-    @media print {
-      .topbar, .hero-receipt-edge, .toc-card {
-        display: none;
-      }
-      .hero {
-        background: none;
-        color: #000000;
-        padding: 12px 0;
-      }
-      .hero p, .meta-bar, .pill {
-        color: #333333;
-        border-color: #CCCCCC;
-      }
-      .container {
-        margin-top: 0;
-      }
-      .m3-card {
-        box-shadow: none;
-        border: 1px solid #DDDDDD;
-      }
-    }
-
-        .back-to-top {
+    /* Botão flutuante Voltar ao Topo */
+    .back-to-top {
       position: fixed;
       right: 20px;
       bottom: 22px;
-      z-index: 30;
+      z-index: 35;
       width: 48px;
       height: 48px;
       border-radius: 16px;
       border: none;
       background-color: var(--primary);
       color: var(--on-primary);
-      font-size: 1.25rem;
-      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, rgba(0, 0, 0, 0.2));
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, rgba(0, 0, 0, 0.22));
       opacity: 0;
       visibility: hidden;
       transform: translateY(14px);
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, filter 0.15s ease;
+    }
+
+    .back-to-top svg.icon {
+      width: 22px;
+      height: 22px;
     }
 
     .back-to-top.visible {
@@ -672,16 +885,120 @@
       transform: scale(0.95);
     }
 
-    @media print {
-      .back-to-top {
+    /* Notificação discreta ao copiar e-mail */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 40;
+      transform: translate(-50%, 16px);
+      background: var(--on-bg);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .sidebar {
         display: none;
       }
+      .mobile-toc {
+        display: block;
+      }
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 22px;
+      }
+      .editorial-content {
+        max-width: 100%;
+      }
+      .policy-section {
+        scroll-margin-top: calc(var(--topbar-h) + 64px);
+      }
     }
-    
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 8px 14px;
+      }
+      .action-label-desktop {
+        display: none;
+      }
+      .hero {
+        padding: 28px 16px 44px;
+      }
+      .hero-main {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hero-meta-box {
+        width: 100%;
+      }
+      .summary-card {
+        flex-direction: column;
+      }
+      .page-layout {
+        padding: 0 16px;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .mobile-toc,
+      .sidebar,
+      .hero-receipt-edge,
+      .back-to-top,
+      .toast,
+      .btn-copy-inline {
+        display: none !important;
+      }
+      .hero {
+        background: none;
+        color: #000000;
+        padding: 8px 0 18px;
+        border-bottom: 2px solid #CCCCCC;
+      }
+      .hero p,
+      .pill,
+      .hero-meta-box {
+        color: #222222;
+        background: none;
+        border-color: #CCCCCC;
+      }
+      .page-layout {
+        display: block;
+        margin: 18px 0;
+        padding: 0;
+      }
+      .editorial-content {
+        max-width: 100%;
+      }
+      .security-list li,
+      .info-tile {
+        box-shadow: none;
+      }
+      .tech-details {
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
         <span class="brand-logo-sm" aria-hidden="true">
@@ -701,63 +1018,113 @@
           <span class="brand-sub">Política de Privacidade</span>
         </span>
       </a>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeLabel">Tema</span>
-      </button>
-    </div>
-  </div>
 
-  <header class="hero" id="topo">
-    <div class="hero-inner">
-      <div class="app-icon-wrap" aria-hidden="true">
-        <!-- Ícone oficial do Recibo MEU (ic_launcher_foreground.xml) -->
-        <svg viewBox="0 0 108 108" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
-          <rect width="108" height="108" fill="#1565C0"/>
-          <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
-          <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
-          <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
-          <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
-          <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
-          <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
-          <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
-        </svg>
-      </div>
-      <h1>Política de Privacidade</h1>
-      <p>
-        Transparência total sobre como o aplicativo <strong>Recibo MEU</strong> protege seus recibos,
-        cadastros, assinaturas e backups diretamente no seu aparelho.
-      </p>
-      <div class="trust-pills">
-        <span class="pill">📴 100% Offline-First</span>
-        <span class="pill">🔐 Criptografia AES-256-GCM</span>
-        <span class="pill">🚫 Sem Anúncios e Sem Rastreadores</span>
-      </div>
-      <div class="meta-bar">
-        Desenvolvedor: <strong>Rafael Sales Lins</strong> &bull; Versão: <strong>1.0</strong> &bull; Atualizado em <strong>Novembro de 2026</strong>
+      <div class="topbar-actions">
+        <button type="button" class="action-btn" id="copyEmailTop" aria-label="Copiar e-mail de suporte" title="Copiar e-mail de suporte">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="action-label-desktop">Copiar e-mail</span>
+        </button>
+
+        <button type="button" class="action-btn" id="printPageBtn" aria-label="Imprimir ou salvar em PDF" title="Imprimir ou salvar em PDF">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="action-label-desktop">PDF</span>
+        </button>
+
+        <button type="button" class="action-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Tema</span>
+        </button>
       </div>
     </div>
-    <div class="hero-receipt-edge" aria-hidden="true"></div>
+    <div class="reading-track" aria-hidden="true">
+      <div class="reading-progress" id="readingProgress"></div>
+    </div>
   </header>
 
-  <main class="container">
-    <div class="stack">
-      <div class="summary-card">
-        <div class="summary-icon" aria-hidden="true">🛡️</div>
+  <section class="hero" id="topo">
+    <div class="hero-inner">
+      <div class="hero-main">
+        <div class="app-icon-wrap" aria-hidden="true">
+          <!-- Ícone oficial do Recibo MEU (ic_launcher_foreground.xml) -->
+          <svg viewBox="0 0 108 108" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#1565C0"/>
+            <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
+            <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
+            <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
+            <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
+            <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
+            <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
+            <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
+          </svg>
+        </div>
         <div>
-          <strong>Resumo direto: seus dados ficam exclusivamente com você</strong>
+          <h1>Política de Privacidade</h1>
           <p>
-            O <strong>Recibo MEU</strong> funciona sem exigir conta ou login. Não coletamos, não vendemos
-            e não enviamos seus recibos, clientes, chaves PIX, logotipos ou assinaturas para servidores
-            externos. Tudo permanece armazenado localmente no seu dispositivo Android.
+            Transparência total sobre como o aplicativo <strong>Recibo MEU</strong> protege seus recibos,
+            cadastros, assinaturas e backups diretamente no seu aparelho.
           </p>
+          <div class="trust-pills">
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M10.71 5.058A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M12 20h.01"/>
+              </svg>
+              100% Offline-First
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Criptografia AES-256-GCM
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              Sem Anúncios e Sem Rastreadores
+            </span>
+          </div>
         </div>
       </div>
 
-      <section class="m3-card toc-card" aria-label="Navegação rápida">
-        <p class="section-eyebrow">Navegação rápida</p>
-        <nav class="toc-grid">
-          <a href="#armazenamento-local">1. Dados locais</a>
+      <div class="hero-meta-box">
+        <div><strong>Desenvolvedor:</strong> Rafael Sales Lins</div>
+        <div><strong>Versão:</strong> 1.0</div>
+        <div><strong>Atualizado em:</strong> Novembro de 2026</div>
+      </div>
+    </div>
+    <div class="hero-receipt-edge" aria-hidden="true"></div>
+  </section>
+
+  <!-- Navegação rápida fixa para telas menores -->
+  <nav class="mobile-toc" aria-label="Navegação rápida entre seções">
+    <div class="mobile-toc-scroll" id="mobileToc">
+      <a href="#armazenamento-local" class="active">1. Dados locais</a>
+      <a href="#coleta-dados">2. Coleta e envio</a>
+      <a href="#consulta-cep">3. Internet e CEP</a>
+      <a href="#permissoes">4. Permissões</a>
+      <a href="#seguranca">5. Segurança</a>
+      <a href="#backup">6. Backup</a>
+      <a href="#retencao">7. Exclusão</a>
+      <a href="#criancas">8. Crianças</a>
+      <a href="#alteracoes">9. Alterações</a>
+      <a href="#contato">10. Contato (LGPD)</a>
+    </div>
+  </nav>
+
+  <main class="page-layout">
+    <!-- Sidebar fixa no desktop -->
+    <aside class="sidebar" aria-label="Índice lateral da política">
+      <div class="sidebar-panel">
+        <p class="sidebar-eyebrow">Nesta página</p>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <a href="#armazenamento-local" class="active">1. Dados locais</a>
           <a href="#coleta-dados">2. Coleta e envio</a>
           <a href="#consulta-cep">3. Internet e CEP</a>
           <a href="#permissoes">4. Permissões</a>
@@ -768,181 +1135,282 @@
           <a href="#alteracoes">9. Alterações</a>
           <a href="#contato">10. Contato (LGPD)</a>
         </nav>
+        <div class="sidebar-top-link">
+          <a href="#topo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+            Voltar ao topo
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-trust">
+        <div class="sidebar-trust-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          Privacidade Garantida
+        </div>
+        Sem conta, sem nuvem e sem rastreadores. Todo o banco de dados é cifrado localmente.
+      </div>
+    </aside>
+
+    <!-- Conteúdo editorial -->
+    <article class="editorial-content">
+      <div class="summary-card">
+        <div class="summary-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Resumo direto: seus dados ficam exclusivamente com você</strong>
+          <p>
+            O <strong>Recibo MEU</strong> funciona sem exigir conta ou login. Não coletamos, não vendemos
+            e não enviamos seus recibos, clientes, chaves PIX, logotipos ou assinaturas para servidores
+            externos. Tudo permanece armazenado localmente no seu dispositivo Android.
+          </p>
+        </div>
+      </div>
+
+      <section id="armazenamento-local" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/>
+            </svg>
+          </div>
+          <h2>1. Dados armazenados localmente no dispositivo</h2>
+        </div>
+        <p>
+          Para gerar recibos em PDF e facilitar emissões futuras, o <strong>Recibo MEU</strong> permite
+          que você salve voluntariamente informações no banco de dados interno do próprio aparelho:
+        </p>
+        <ul>
+          <li><strong>Pagadores e Recebedores:</strong> nome ou razão social, CPF ou CNPJ, e-mail, telefone e endereço completo (CEP, logradouro, número, complemento, bairro, cidade e UF).</li>
+          <li><strong>Recibos e Pagamentos:</strong> valores, datas, descrições ("referente a"), formas de pagamento, chaves PIX ou dados bancários informados por você.</li>
+          <li><strong>Assinaturas e Logotipos:</strong> assinaturas digitais desenhadas na tela e imagens importadas da galeria.</li>
+          <li><strong>Preferências visuais:</strong> tema (claro, escuro ou automático), estilo de formulário, modelo padrão de PDF e opção de proteção de tela.</li>
+        </ul>
+        <p class="muted">
+          Todos esses registros ficam gravados somente na área privada do aplicativo no seu dispositivo. O desenvolvedor não tem acesso remoto a nenhuma dessas informações.
+        </p>
       </section>
 
-      <article class="m3-card">
-        <section id="armazenamento-local" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">🧾</div>
-            <h2>1. Dados armazenados localmente no dispositivo</h2>
+      <section id="coleta-dados" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
           </div>
-          <p>
-            Para gerar recibos em PDF e facilitar emissões futuras, o <strong>Recibo MEU</strong> permite
-            que você salve voluntariamente informações no banco de dados interno do próprio aparelho:
-          </p>
-          <ul>
-            <li><strong>Pagadores e Recebedores:</strong> nome ou razão social, CPF ou CNPJ, telefone e endereço completo (CEP, logradouro, número, complemento, bairro, cidade e UF).</li>
-            <li><strong>Recibos e Pagamentos:</strong> valores, datas, descrições ("referente a"), formas de pagamento, chaves PIX ou dados bancários informados por você.</li>
-            <li><strong>Assinaturas e Logotipos:</strong> assinaturas digitais desenhadas na tela e imagens importadas da galeria.</li>
-            <li><strong>Preferências visuais:</strong> tema (claro, escuro ou automático), estilo de formulário, modelo padrão de PDF e opção de proteção de tela.</li>
-          </ul>
-          <p class="muted">
-            Todos esses registros ficam gravados somente na área privada do aplicativo no seu dispositivo. O desenvolvedor não tem acesso remoto a nenhuma dessas informações.
-          </p>
-        </section>
+          <h2>2. Coleta e compartilhamento de dados</h2>
+        </div>
+        <p>O <strong>Recibo MEU</strong> não exige cadastro em nuvem nem criação de conta. Nós:</p>
+        <ul>
+          <li><strong>Não coletamos</strong> dados pessoais, financeiros ou documentos emitidos;</li>
+          <li><strong>Não compartilhamos</strong> nem comercializamos dados com terceiros;</li>
+          <li><strong>Não utilizamos</strong> SDKs de publicidade, analytics ou rastreamento comportamental.</li>
+        </ul>
+        <p>
+          O envio de PDFs ou pacotes compactados (<code>.zip</code>) ocorre <strong>apenas quando você toca explicitamente em Compartilhar</strong>, entregando o arquivo diretamente ao aplicativo escolhido por você (como WhatsApp, e-mail ou armazenamento pessoal).
+        </p>
+      </section>
 
-        <section id="coleta-dados" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">✅</div>
-            <h2>2. Coleta e compartilhamento de dados</h2>
+      <section id="consulta-cep" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge teal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
           </div>
-          <p>O <strong>Recibo MEU</strong> não exige cadastro em nuvem nem criação de conta. Nós:</p>
-          <ul>
-            <li><strong>Não coletamos</strong> dados pessoais, financeiros ou documentos emitidos;</li>
-            <li><strong>Não compartilhamos</strong> nem comercializamos dados com terceiros;</li>
-            <li><strong>Não utilizamos</strong> SDKs de publicidade, analytics ou rastreamento comportamental.</li>
-          </ul>
-          <p>
-            O envio de PDFs ou pacotes compactados (<code>.zip</code>) ocorre <strong>apenas quando você toca explicitamente em Compartilhar</strong>, entregando o arquivo diretamente ao aplicativo escolhido por você (como WhatsApp, e-mail ou armazenamento pessoal).
-          </p>
-        </section>
+          <h2>3. Uso da internet e consulta de CEP</h2>
+        </div>
+        <p>
+          O aplicativo opera 100% offline. A conexão à internet é usada somente em duas ações opcionais iniciadas por você:
+        </p>
+        <ul>
+          <li>
+            <strong>Busca automática de endereço por CEP:</strong> ao digitar um CEP inédito ou acionar a lupa de busca, o app verifica primeiro o cache local. Se necessário e houver internet, envia apenas os 8 dígitos do CEP via <strong>HTTPS</strong> para os serviços públicos
+            <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer">ViaCEP</a> e, como contingência,
+            <a href="https://brasilapi.com.br/" target="_blank" rel="noopener noreferrer">BrasilAPI</a>.
+            Nenhum dado pessoal (nome, CPF/CNPJ, telefone ou recibos) é transmitido.
+          </li>
+          <li>
+            <strong>Avaliação na Google Play Store:</strong> ao escolher avaliar o aplicativo, o Android abre a página oficial do Recibo MEU na Google Play Store, sujeita à
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
+          </li>
+        </ul>
+      </section>
 
-        <section id="consulta-cep" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge teal" aria-hidden="true">🌐</div>
-            <h2>3. Uso da internet e consulta de CEP</h2>
+      <section id="permissoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
           </div>
-          <p>
-            O aplicativo opera 100% offline. A conexão à internet é usada somente em duas ações opcionais iniciadas por você:
-          </p>
-          <ul>
-            <li>
-              <strong>Busca automática de endereço por CEP:</strong> ao digitar um CEP inédito ou acionar a lupa de busca, o app verifica primeiro o cache local. Se necessário e houver internet, envia apenas os 8 dígitos do CEP via <strong>HTTPS</strong> para os serviços públicos
-              <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer">ViaCEP</a> e, como contingência,
-              <a href="https://brasilapi.com.br/" target="_blank" rel="noopener noreferrer">BrasilAPI</a>.
-              Nenhum dado pessoal (nome, CPF/CNPJ, telefone ou recibos) é transmitido.
-            </li>
-            <li>
-              <strong>Avaliação na Google Play Store:</strong> ao escolher avaliar o aplicativo, o Android abre a página oficial do Recibo MEU na Google Play Store, sujeita à
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
-            </li>
-          </ul>
-        </section>
+          <h2>4. Permissões e recursos do sistema</h2>
+        </div>
+        <p>Utilizamos apenas o mínimo necessário para o funcionamento seguro do aplicativo:</p>
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="label">Internet e Rede</span>
+            <span class="value">Permissões <code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code> exclusivamente para consulta opcional de CEP via HTTPS.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Imagens e Arquivos</span>
+            <span class="value">Seletor nativo do Android para escolher somente o logo, assinatura ou arquivo de backup selecionado por você, sem acesso amplo à galeria.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Impressão e Envio</span>
+            <span class="value">Impressão direta via <code>PrintManager</code> e compartilhamento temporário seguro via <code>FileProvider</code>.</span>
+          </div>
+        </div>
+      </section>
 
-        <section id="permissoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">⚙️</div>
-            <h2>4. Permissões e recursos do sistema</h2>
+      <section id="seguranca" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
           </div>
-          <p>Utilizamos apenas o mínimo necessário para o funcionamento seguro do aplicativo:</p>
-          <div class="info-grid">
-            <div class="info-tile">
-              <span class="label">Internet e Rede</span>
-              <span class="value">Permissões <code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code> exclusivamente para consulta opcional de CEP via HTTPS.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Imagens e Arquivos</span>
-              <span class="value">Seletor nativo do Android para escolher somente o logo, assinatura ou arquivo de backup selecionado por você, sem acesso amplo à galeria.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Impressão e Envio</span>
-              <span class="value">Impressão direta via <code>PrintManager</code> e compartilhamento temporário seguro via <code>FileProvider</code>.</span>
-            </div>
-          </div>
-        </section>
+          <h2>5. Segurança e proteção dos dados</h2>
+        </div>
+        <p>O <strong>Recibo MEU</strong> aplica múltiplas camadas de segurança diretamente no dispositivo:</p>
+        <ul class="security-list">
+          <li><strong>Criptografia completa em repouso:</strong> o banco de dados local (<strong>SQLCipher</strong>) e todas as mídias (logotipos e assinaturas em <strong>AES-256-GCM</strong>) são cifrados com chaves isoladas protegidas no <strong>Android Keystore</strong>.</li>
+          <li class="accent-green"><strong>PDFs sob demanda sem cache persistente:</strong> os recibos em PDF são renderizados na hora da visualização ou compartilhamento e removidos automaticamente da área temporária ao sair do aplicativo.</li>
+          <li class="accent-teal"><strong>Proteção contra capturas de tela e aprendizado de teclado:</strong> bloqueio padrão de prints, gravações e miniatura nos apps recentes (sempre ativo nos modais de senha de backup), além de desativação de aprendizado preditivo de teclado e coleta de Autofill em campos sensíveis.</li>
+          <li><strong>Exclusão segura no banco local:</strong> o banco opera com <code>PRAGMA secure_delete = ON</code> e sobrescrita de arquivos temporários.</li>
+          <li class="accent-green"><strong>Rede estritamente cifrada e auditoria na restauração:</strong> tráfego HTTP sem criptografia é bloqueado em nível de sistema (<code>cleartextTrafficPermitted="false"</code>) e backups passam por validação de integridade antes de substituir os dados locais.</li>
+        </ul>
 
-        <section id="seguranca" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">🔒</div>
-            <h2>5. Segurança e proteção dos dados</h2>
+        <details class="tech-details">
+          <summary>
+            <span>Resumo técnico para auditoria</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="tech-details-body">
+            <div>• <strong>Banco de dados:</strong> SQLCipher com <code>PRAGMA secure_delete = ON</code> e chave protegida no Android Keystore.</div>
+            <div>• <strong>Mídias locais:</strong> logotipos e assinaturas cifrados em <code>AES-256-GCM</code>.</div>
+            <div>• <strong>Backups portáteis:</strong> derivação de chave via <code>PBKDF2-HMAC-SHA256</code> + criptografia <code>AES-256-GCM</code>.</div>
+            <div>• <strong>Segurança de rede:</strong> <code>cleartextTrafficPermitted="false"</code> (tráfego exclusivamente HTTPS).</div>
           </div>
-          <p>O <strong>Recibo MEU</strong> aplica múltiplas camadas de segurança diretamente no dispositivo:</p>
-          <ul class="security-list">
-            <li><strong>Criptografia de mídias em repouso:</strong> logotipos e assinaturas são cifrados com <strong>AES-256-GCM</strong> usando chave protegida no <strong>Android Keystore</strong>.</li>
-            <li class="accent-green"><strong>Proteção contra capturas de tela:</strong> bloqueio padrão de prints, gravações de tela e ocultação na miniatura de apps recentes (configurável em <em>Configurações</em>).</li>
-            <li class="accent-teal"><strong>Exclusão segura no banco local:</strong> o SQLite opera com <code>PRAGMA secure_delete = ON</code> para sobrescrever registros apagados.</li>
-            <li><strong>Rede estritamente cifrada:</strong> tráfego HTTP sem criptografia é bloqueado em nível de sistema (<code>cleartextTrafficPermitted="false"</code>).</li>
-            <li class="accent-green"><strong>Auditoria na restauração:</strong> arquivos de backup passam por verificação de integridade e segurança antes de substituir os dados locais.</li>
-          </ul>
-        </section>
+        </details>
+      </section>
 
-        <section id="backup" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge teal" aria-hidden="true">💾</div>
-            <h2>6. Backup manual e backup do sistema Android</h2>
+      <section id="backup" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge teal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+            </svg>
           </div>
-          <h3>Backup manual portátil (<code>.rmbak</code>)</h3>
-          <p>
-            Em <em>Configurações &gt; Backup e restauração</em>, você pode exportar um arquivo completo contendo banco de dados, logotipos e assinaturas, com proteção opcional por senha via <strong>PBKDF2-HMAC-SHA256</strong> e <strong>AES-256-GCM</strong>.
-          </p>
-          <p class="muted">
-            Como não temos acesso à sua senha nem mantemos cópias em nuvem, guarde o arquivo e a senha em local seguro. Não é possível recuperar backups criptografados sem a senha criada por você.
-          </p>
-          <h3>Backup automático do Android</h3>
-          <p>
-            As regras de <code>Auto Backup</code> do Android incluem <strong>apenas preferências simples de aparência</strong> (tema e layout padrão). Banco de dados, recibos, clientes, assinaturas, logos e PDFs ficam <strong>excluídos</strong> do backup automático do sistema.
-          </p>
-        </section>
+          <h2>6. Backup manual e backup do sistema Android</h2>
+        </div>
+        <h3>Backup manual portátil (<code>.rmbak</code>)</h3>
+        <p>
+          Em <em>Configurações &gt; Backup e restauração</em>, você pode exportar um arquivo completo contendo banco de dados, logotipos e assinaturas, com proteção por senha (8 a 12 caracteres) via <strong>PBKDF2-HMAC-SHA256</strong> e <strong>AES-256-GCM</strong>.
+        </p>
+        <p class="muted">
+          Como não temos acesso à sua senha nem mantemos cópias em nuvem, guarde o arquivo e a senha em local seguro. Não é possível recuperar backups criptografados sem a senha criada por você.
+        </p>
+        <h3>Backup automático do Android</h3>
+        <p>
+          As regras de <code>Auto Backup</code> do Android incluem <strong>apenas preferências simples de aparência</strong> (tema e layout padrão). Banco de dados, recibos, clientes, assinaturas, logos e PDFs ficam <strong>excluídos</strong> do backup automático do sistema.
+        </p>
+      </section>
 
-        <section id="retencao" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">🗑️</div>
-            <h2>7. Retenção e exclusão de dados</h2>
+      <section id="retencao" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
           </div>
-          <p>Você tem controle total sobre seus dados e pode apagá-los a qualquer momento:</p>
-          <ul>
-            <li>Excluindo recibos, pagadores, recebedores ou descrições diretamente no aplicativo;</li>
-            <li>Limpando os dados em <em>Configurações do Android &gt; Aplicativos &gt; Recibo MEU &gt; Armazenamento &gt; Limpar dados</em>;</li>
-            <li>Desinstalando o aplicativo, o que remove definitivamente toda a base local, assinaturas e logotipos.</li>
-          </ul>
-          <p class="muted">
-            PDFs já compartilhados com terceiros ou backups <code>.rmbak</code> salvos em pastas externas ou na sua nuvem pessoal ficam sob sua guarda e devem ser gerenciados diretamente nesses locais.
-          </p>
-        </section>
+          <h2>7. Retenção e exclusão de dados</h2>
+        </div>
+        <p>Você tem controle total sobre seus dados e pode apagá-los a qualquer momento:</p>
+        <ul>
+          <li>Excluindo recibos, pagadores, recebedores ou descrições diretamente no aplicativo;</li>
+          <li>Limpando os dados em <em>Configurações do Android &gt; Aplicativos &gt; Recibo MEU &gt; Armazenamento &gt; Limpar dados</em>;</li>
+          <li>Desinstalando o aplicativo, o que remove definitivamente toda a base local, assinaturas e logotipos.</li>
+        </ul>
+        <p class="muted">
+          PDFs já compartilhados com terceiros ou backups <code>.rmbak</code> salvos em pastas externas ou na sua nuvem pessoal ficam sob sua guarda e devem ser gerenciados diretamente nesses locais.
+        </p>
+      </section>
 
-        <section id="criancas" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge teal" aria-hidden="true">👨‍👩‍👧</div>
-            <h2>8. Privacidade de crianças e adolescentes</h2>
+      <section id="criancas" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge teal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
           </div>
-          <p>
-            O <strong>Recibo MEU</strong> é um aplicativo utilitário destinado à emissão e organização de recibos comerciais e pessoais. Ele não é direcionado a crianças menores de 13 anos e não coleta intencionalmente dados pessoais de crianças ou adolescentes.
-          </p>
-        </section>
+          <h2>8. Privacidade de crianças e adolescentes</h2>
+        </div>
+        <p>
+          O <strong>Recibo MEU</strong> é um aplicativo utilitário destinado à emissão e organização de recibos comerciais e pessoais. Ele não é direcionado a crianças menores de 13 anos e não coleta intencionalmente dados pessoais de crianças ou adolescentes.
+        </p>
+      </section>
 
-        <section id="alteracoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">📝</div>
-            <h2>9. Alterações nesta Política de Privacidade</h2>
+      <section id="alteracoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
           </div>
-          <p>
-            Esta Política de Privacidade pode ser atualizada periodicamente para acompanhar melhorias no aplicativo ou exigências legais. A versão mais recente estará sempre disponível nesta página com a data de atualização indicada no topo.
-          </p>
-        </section>
+          <h2>9. Alterações nesta Política de Privacidade</h2>
+        </div>
+        <p>
+          Esta Política de Privacidade pode ser atualizada periodicamente para acompanhar melhorias no aplicativo ou exigências legais. A versão mais recente estará sempre disponível nesta página com a data de atualização indicada no topo.
+        </p>
+      </section>
 
-        <section id="contato" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">✉️</div>
-            <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+      <section id="contato" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
           </div>
-          <p>
-            Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD) e as políticas da Google Play, caso tenha dúvidas, sugestões ou solicitações relacionadas à privacidade ou ao funcionamento do <strong>Recibo MEU</strong>, entre em contato com o nosso suporte:
+          <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+        </div>
+        <p>
+          Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD) e as políticas da Google Play, caso tenha dúvidas, sugestões ou solicitações relacionadas à privacidade ou ao funcionamento do <strong>Recibo MEU</strong>, entre em contato com o nosso suporte:
+        </p>
+        <div class="contact-card">
+          <p><strong>Aplicativo:</strong> Recibo MEU (Versão 1.0)</p>
+          <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/rafaelblack92-design" target="_blank" rel="noopener noreferrer">github.com/rafaelblack92-design</a></p>
+          <div class="contact-actions">
+            <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Recibo%20MEU&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Recibo%20MEU%0AVers%C3%A3o%3A%201.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              suportelinsrafa@gmail.com
+            </a>
+            <button type="button" class="btn-copy-inline" id="copyEmailCard">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copiar endereço
+            </button>
+          </div>
+          <p class="contact-hint">
+            Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Recibo MEU" e as informações do aplicativo prontas para você escrever a sua mensagem.
           </p>
-          <div class="contact-card">
-            <p><strong>Aplicativo:</strong> Recibo MEU (Versão 1.0)</p>
-            <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
-            <div>
-              <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Recibo%20MEU&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Recibo%20MEU%0AVers%C3%A3o%3A%201.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D">
-                ✉️ suportelinsrafa@gmail.com
-              </a>
-            </div>
-            <p class="contact-hint">
-              Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Recibo MEU" e as informações do aplicativo prontas para você escrever a sua mensagem.
-            </p>
-          </div>
-        </section>
-      </article>
-    </div>
+        </div>
+      </section>
+    </article>
   </main>
 
   <footer>
@@ -950,16 +1418,25 @@
   </footer>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
-    &#8593;
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
   </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    E-mail copiado: suportelinsrafa@gmail.com
+  </div>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const btn = document.getElementById("themeToggle");
-      const icon = document.getElementById("themeIcon");
-      const label = document.getElementById("themeLabel");
+      const themeBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
       const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const SUN_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+      const MOON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
       function isDarkNow() {
         const manual = root.getAttribute("data-theme");
@@ -968,36 +1445,128 @@
         return media.matches;
       }
 
-      function syncButton() {
+      function syncThemeButton() {
         const dark = isDarkNow();
-        icon.textContent = dark ? "☀️" : "🌙";
-        label.textContent = dark ? "Claro" : "Escuro";
+        themeIcon.innerHTML = dark ? SUN_SVG : MOON_SVG;
+        themeLabel.textContent = dark ? "Claro" : "Escuro";
       }
 
-      btn.addEventListener("click", function () {
+      themeBtn.addEventListener("click", function () {
         root.setAttribute("data-theme", isDarkNow() ? "light" : "dark");
-        syncButton();
+        syncThemeButton();
       });
 
-      media.addEventListener("change", syncButton);
-      syncButton();
-      
-      const backToTop = document.getElementById("backToTop");
+      media.addEventListener("change", syncThemeButton);
+      syncThemeButton();
 
-      function toggleBackToTop() {
-        if (window.scrollY > 320) {
-          backToTop.classList.add("visible");
+      /* Copiar e-mail e imprimir PDF */
+      const EMAIL = "suportelinsrafa@gmail.com";
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 2500);
+      }
+
+      function copySupportEmail() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(function () {
+            showToast("E-mail copiado: " + EMAIL);
+          }).catch(function () {
+            fallbackCopy();
+          });
         } else {
-          backToTop.classList.remove("visible");
+          fallbackCopy();
         }
+      }
+
+      function fallbackCopy() {
+        const area = document.createElement("textarea");
+        area.value = EMAIL;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast("E-mail copiado: " + EMAIL);
+        } catch (e) {
+          showToast("Suporte: " + EMAIL);
+        }
+        document.body.removeChild(area);
+      }
+
+      document.getElementById("copyEmailTop").addEventListener("click", copySupportEmail);
+      document.getElementById("copyEmailCard").addEventListener("click", copySupportEmail);
+      document.getElementById("printPageBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      /* Progresso de leitura, Voltar ao topo e Scrollspy na sidebar + chips mobile */
+      const progressBar = document.getElementById("readingProgress");
+      const backToTop = document.getElementById("backToTop");
+      const sections = Array.from(document.querySelectorAll("section.policy-section[id]"));
+      const sideLinks = Array.from(document.querySelectorAll("#sidebarNav a"));
+      const mobileLinks = Array.from(document.querySelectorAll("#mobileToc a"));
+      const mobileTocScroll = document.getElementById("mobileToc");
+
+      function setActiveSection(id) {
+        sideLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", match);
+          if (match) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", match);
+          if (match && mobileTocScroll && mobileTocScroll.offsetParent !== null) {
+            const targetLeft = link.offsetLeft - (mobileTocScroll.clientWidth - link.offsetWidth) / 2;
+            mobileTocScroll.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        });
+      }
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+
+        backToTop.classList.toggle("visible", scrollTop > 320);
+
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 16) {
+          setActiveSection(sections[sections.length - 1].id);
+          return;
+        }
+
+        const offset = 150;
+        let currentId = sections[0].id;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= offset) {
+            currentId = sections[i].id;
+          }
+        }
+        setActiveSection(currentId);
       }
 
       backToTop.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      window.addEventListener("scroll", toggleBackToTop, { passive: true });
-      toggleBackToTop();
+      window.addEventListener("scroll", updateOnScroll, { passive: true });
+      window.addEventListener("resize", updateOnScroll, { passive: true });
+      updateOnScroll();
     })();
   </script>
 </body>
