@@ -16,12 +16,12 @@
   <meta name="theme-color" content="#1565C0" />
   <link rel="canonical" href="https://rafaelblack92-design.github.io/politicas_reciboMEU/" />
   <title>Política de Privacidade — Recibo MEU</title>
-  <meta name="description" content="Política de Privacidade do aplicativo Recibo MEU para Android. Arquitetura 100% offline-first com criptografia local SQLCipher e AES-256-GCM." />
+  <meta name="description" content="Política de Privacidade do aplicativo Recibo MEU para Android. Arquitetura 100% offline-first com criptografia local AES-256-GCM e SQLCipher." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 288 288'%3E%3Cpath fill='%231565C0' d='M144,16 A128,128 0 1,0 144,272 A128,128 0 1,0 144,16 Z'/%3E%3Cpath fill='%23FFFFFF' d='M84,64 L104,78 L124,64 L144,78 L144,210 L124,224 L104,210 L84,224 Z'/%3E%3Cpath fill='%23C2FBFF' d='M144,78 L164,64 L184,78 L204,64 L204,224 L184,210 L164,224 L144,210 Z'/%3E%3Cpath fill='%2371E2F0' d='M100,98 H144 V116 H100 Z'/%3E%3Cpath fill='%235488A8' d='M144,98 H188 V116 H144 Z'/%3E%3Cpath fill='%23366796' d='M100,130 H144 V140 H100 Z M100,150 H144 V160 H100 Z M100,170 H144 V180 H100 Z'/%3E%3Cpath fill='%23121149' d='M172,130 H188 V140 H172 Z M172,150 H188 V160 H172 Z M172,170 H188 V180 H172 Z'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
         <span class="brand-logo-sm" aria-hidden="true">
@@ -38,9 +38,10 @@
         </span>
         <span>
           Recibo MEU
-          <span class="brand-sub">Central Legal</span>
+          <span class="brand-sub">Política de Privacidade</span>
         </span>
       </a>
+
       <nav class="doc-switch" aria-label="Documentos legais">
         <a href="index.html" aria-current="page">
           <span class="switch-dot" aria-hidden="true"></span>
@@ -51,48 +52,158 @@
           <span>Termos de Uso</span>
         </a>
       </nav>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeLabel">Tema</span>
-      </button>
-    </div>
-  </div>
 
-  <header class="hero" id="topo">
+      <div class="topbar-actions">
+        <button type="button" class="action-btn" id="copyEmailTop" aria-label="Copiar e-mail de suporte" title="Copiar e-mail de suporte">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="action-label-desktop">Copiar e-mail</span>
+        </button>
+
+        <button type="button" class="action-btn" id="printPageBtn" aria-label="Imprimir ou salvar em PDF" title="Imprimir ou salvar em PDF">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="action-label-desktop">PDF</span>
+        </button>
+
+        <button type="button" class="action-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Tema</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div class="reading-progress" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
     <div class="hero-inner">
-      <div class="app-icon-wrap" aria-hidden="true">
-        <svg viewBox="0 0 108 108" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
-          <rect width="108" height="108" fill="#1565C0"/>
-          <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
-          <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
-          <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
-          <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
-          <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
-          <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
-          <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
-        </svg>
+      <div class="hero-main">
+        <div class="app-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 108 108" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#1565C0"/>
+            <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
+            <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
+            <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
+            <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
+            <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
+            <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
+            <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Política de Privacidade</h1>
+          <p>
+            Transparência total sobre como o aplicativo <strong>Recibo MEU</strong> protege seus recibos,
+            cadastros, assinaturas e backups diretamente no seu aparelho.
+          </p>
+          <div class="trust-pills">
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M10.71 5.058A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M12 20h.01"/>
+              </svg>
+              100% Offline-First
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Criptografia AES-256-GCM
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              Sem Anúncios e Sem Rastreadores
+            </span>
+          </div>
+        </div>
       </div>
-      <h1>Política de Privacidade</h1>
-      <p>
-        Transparência total sobre como o aplicativo <strong>Recibo MEU</strong> protege seus recibos,
-        cadastros, assinaturas e backups diretamente no seu aparelho.
-      </p>
-      <div class="trust-pills">
-        <span class="pill">📴 100% Offline-First</span>
-        <span class="pill">🔐 Criptografia AES-256-GCM</span>
-        <span class="pill">🚫 Sem Anúncios e Sem Rastreadores</span>
-      </div>
-      <div class="meta-bar">
-        Desenvolvedor: <strong>Rafael Sales Lins</strong> &bull; Versão: <strong>1.0</strong> &bull; Atualizado em <strong>Dezembro de 2026</strong>
+
+      <div class="hero-meta-box">
+        <div><strong>Desenvolvedor:</strong> Rafael Sales Lins</div>
+        <div><strong>Versão:</strong> 1.0</div>
+        <div><strong>Criado em:</strong> Novembro de 2026</div>
+        <div><strong>Atualizado em:</strong> Dezembro de 2026</div>
       </div>
     </div>
     <div class="hero-receipt-edge" aria-hidden="true"></div>
-  </header>
+  </section>
 
-  <main class="container">
-    <div class="stack">
+  <!-- Navegação rápida fixa para telas menores -->
+  <nav class="mobile-toc" aria-label="Navegação rápida entre seções">
+    <div class="mobile-toc-scroll" id="mobileToc">
+      <a href="#armazenamento-local" class="active">1. Dados locais</a>
+      <a href="#coleta-dados">2. Coleta e envio</a>
+      <a href="#consulta-cep">3. Internet e CEP</a>
+      <a href="#permissoes">4. Permissões</a>
+      <a href="#seguranca">5. Segurança</a>
+      <a href="#backup">6. Backup</a>
+      <a href="#retencao">7. Exclusão</a>
+      <a href="#criancas">8. Crianças</a>
+      <a href="#alteracoes">9. Alterações</a>
+      <a href="#contato">10. Contato (LGPD)</a>
+    </div>
+  </nav>
+
+  <main class="page-layout">
+    <!-- Sidebar fixa no desktop -->
+    <aside class="sidebar" aria-label="Índice lateral da política">
+      <div class="sidebar-panel">
+        <p class="sidebar-eyebrow">Nesta página</p>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <a href="#armazenamento-local" class="active">1. Dados locais</a>
+          <a href="#coleta-dados">2. Coleta e envio</a>
+          <a href="#consulta-cep">3. Internet e CEP</a>
+          <a href="#permissoes">4. Permissões</a>
+          <a href="#seguranca">5. Segurança</a>
+          <a href="#backup">6. Backup</a>
+          <a href="#retencao">7. Exclusão</a>
+          <a href="#criancas">8. Crianças</a>
+          <a href="#alteracoes">9. Alterações</a>
+          <a href="#contato">10. Contato (LGPD)</a>
+        </nav>
+        <div class="sidebar-top-link">
+          <a href="#topo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+            Voltar ao topo
+          </a>
+          <a href="termos.html">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Ir para Termos de Uso
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-trust">
+        <div class="sidebar-trust-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          Privacidade Garantida
+        </div>
+        Sem conta, sem nuvem e sem rastreadores. Todo o banco de dados é cifrado localmente.
+      </div>
+    </aside>
+
+    <!-- Conteúdo editorial -->
+    <article class="editorial-content">
       <div class="summary-card">
-        <div class="summary-icon" aria-hidden="true">🛡️</div>
+        <div class="summary-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
         <div>
           <strong>Resumo direto: seus dados ficam exclusivamente com você</strong>
           <p>
@@ -103,209 +214,260 @@
         </div>
       </div>
 
-      <section class="m3-card toc-card" aria-label="Navegação rápida">
-        <p class="section-eyebrow">Navegação rápida</p>
-        <nav class="toc-grid">
-          <a href="#armazenamento-local">1. Dados locais</a>
-          <a href="#coleta-dados">2. Coleta e envio</a>
-          <a href="#consulta-cep">3. Internet, CEP e atualizações</a>
-          <a href="#permissoes">4. Permissões</a>
-          <a href="#seguranca">5. Segurança</a>
-          <a href="#backup">6. Backup</a>
-          <a href="#retencao">7. Exclusão</a>
-          <a href="#criancas">8. Crianças</a>
-          <a href="#alteracoes">9. Alterações</a>
-          <a href="#contato">10. Contato (LGPD)</a>
-        </nav>
+      <section id="armazenamento-local" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/>
+            </svg>
+          </div>
+          <h2>1. Dados armazenados localmente no dispositivo</h2>
+        </div>
+        <p>
+          Para gerar recibos em PDF e facilitar emissões futuras, o <strong>Recibo MEU</strong> permite
+          que você salve voluntariamente informações no banco de dados interno do próprio aparelho:
+        </p>
+        <ul>
+          <li><strong>Pagadores e Recebedores:</strong> nome ou razão social, CPF ou CNPJ, e-mail, telefone e endereço completo (CEP, logradouro, número, complemento, bairro, cidade e UF).</li>
+          <li><strong>Recibos e Pagamentos:</strong> valores, datas, descrições ("referente a"), formas de pagamento, chaves PIX ou dados bancários informados por você.</li>
+          <li><strong>Assinaturas e Logotipos:</strong> assinaturas digitais desenhadas na tela e imagens importadas da galeria.</li>
+          <li><strong>Preferências visuais:</strong> tema (claro, escuro ou automático), estilo de formulário, modelo padrão de PDF e opção de proteção de tela.</li>
+        </ul>
+        <p class="muted">
+          Todos esses registros ficam gravados somente na área privada do aplicativo no seu dispositivo. O desenvolvedor não tem acesso remoto a nenhuma dessas informações.
+        </p>
       </section>
 
-      <article class="m3-card">
-        <section id="armazenamento-local" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">🧾</div>
-            <h2>1. Dados armazenados localmente no dispositivo</h2>
+      <section id="coleta-dados" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
           </div>
-          <p>
-            Para gerar recibos em PDF e facilitar emissões futuras, o <strong>Recibo MEU</strong> permite
-            que você salve voluntariamente informações no banco de dados interno do próprio aparelho:
-          </p>
-          <ul>
-            <li><strong>Pagadores e Recebedores:</strong> nome ou razão social, CPF ou CNPJ, e-mail, telefone e endereço completo (CEP, logradouro, número, complemento, bairro, cidade e UF).</li>
-            <li><strong>Recibos e Pagamentos:</strong> valores, datas, descrições ("referente a"), formas de pagamento, chaves PIX ou dados bancários informados por você.</li>
-            <li><strong>Assinaturas e Logotipos:</strong> assinaturas digitais desenhadas na tela e imagens importadas da galeria.</li>
-            <li><strong>Preferências visuais:</strong> tema (claro, escuro ou automático), estilo de formulário, modelo padrão de PDF e opção de proteção de tela.</li>
-          </ul>
-          <p class="muted">
-            Todos esses registros ficam gravados somente na área privada do aplicativo no seu dispositivo. O desenvolvedor não tem acesso remoto a nenhuma dessas informações.
-          </p>
-        </section>
+          <h2>2. Coleta e compartilhamento de dados</h2>
+        </div>
+        <p>O <strong>Recibo MEU</strong> não exige cadastro em nuvem nem criação de conta. Nós:</p>
+        <ul>
+          <li><strong>Não coletamos</strong> dados pessoais, financeiros ou documentos emitidos;</li>
+          <li><strong>Não compartilhamos</strong> nem comercializamos dados com terceiros;</li>
+          <li><strong>Não utilizamos</strong> SDKs de publicidade, analytics ou rastreamento comportamental.</li>
+        </ul>
+        <p>
+          A exportação de arquivos ocorre <strong>apenas quando você aciona explicitamente</strong> as opções de <strong>Baixar</strong> (salvando o PDF em <code>Download/Recibos/</code> ou na pasta escolhida) ou <strong>Compartilhar</strong> (entregando o PDF ou pacote <code>.zip</code> diretamente ao aplicativo escolhido por você, como WhatsApp, e-mail ou armazenamento pessoal).
+        </p>
+      </section>
 
-        <section id="coleta-dados" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">✅</div>
-            <h2>2. Coleta e compartilhamento de dados</h2>
+      <section id="consulta-cep" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge teal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
           </div>
-          <p>O <strong>Recibo MEU</strong> não exige cadastro em nuvem nem criação de conta. Nós:</p>
-          <ul>
-            <li><strong>Não coletamos</strong> dados pessoais, financeiros ou documentos emitidos;</li>
-            <li><strong>Não compartilhamos</strong> nem comercializamos dados com terceiros;</li>
-            <li><strong>Não utilizamos</strong> SDKs de publicidade, analytics ou rastreamento comportamental.</li>
-          </ul>
-          <p>
-            A exportação de arquivos ocorre <strong>apenas quando você aciona explicitamente</strong> as opções de <strong>Baixar</strong> (salvando o PDF em <code>Download/Recibos/</code> ou na pasta escolhida) ou <strong>Compartilhar</strong> (entregando o PDF ou pacote <code>.zip</code> diretamente ao aplicativo escolhido por você, como WhatsApp, e-mail ou armazenamento pessoal).
-          </p>
-        </section>
+          <h2>3. Uso da internet, consulta de CEP e atualizações</h2>
+        </div>
+        <p>
+          O aplicativo opera 100% offline para todas as funções de cadastro e emissão de recibos. Quando há conexão ativa, a internet é utilizada apenas em três situações pontuais:
+        </p>
+        <ul>
+          <li>
+            <strong>Busca automática de endereço por CEP (opcional):</strong> ao digitar um CEP inédito ou acionar a lupa de busca, o app verifica primeiro o cache local. Se necessário e houver internet, envia apenas os 8 dígitos do CEP via <strong>HTTPS</strong> para os serviços públicos
+            <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer">ViaCEP</a> e, como contingência,
+            <a href="https://brasilapi.com.br/" target="_blank" rel="noopener noreferrer">BrasilAPI</a>.
+            Nenhum dado pessoal (nome, CPF/CNPJ, telefone ou recibos) é transmitido.
+          </li>
+          <li>
+            <strong>Verificação de atualizações (Google Play In-App Updates):</strong> ao abrir o aplicativo com internet ativa, ele realiza uma verificação pontual junto à Google Play Store para avisar se existe uma versão mais recente disponível. Nenhum recibo, cadastro ou dado pessoal inserido no app é enviado nessa verificação, que segue a
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
+          </li>
+          <li>
+            <strong>Avaliação na Google Play Store (opcional):</strong> ao escolher avaliar o aplicativo, o Android abre a página oficial do Recibo MEU na Google Play Store, também sujeita à Política de Privacidade do Google.
+          </li>
+        </ul>
+      </section>
 
-        <section id="consulta-cep" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge teal" aria-hidden="true">🌐</div>
-            <h2>3. Uso da internet, consulta de CEP e atualizações</h2>
+      <section id="permissoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
           </div>
-          <p>
-            O aplicativo opera 100% offline para todas as funções de cadastro e emissão de recibos. Quando há conexão ativa, a internet é utilizada apenas em três situações pontuais:
-          </p>
-          <ul>
-            <li>
-              <strong>Busca automática de endereço por CEP (opcional):</strong> ao digitar um CEP inédito ou acionar a lupa de busca, o app verifica primeiro o cache local. Se necessário e houver internet, envia apenas os 8 dígitos do CEP via <strong>HTTPS</strong> para os serviços públicos
-              <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer">ViaCEP</a> e, como contingência,
-              <a href="https://brasilapi.com.br/" target="_blank" rel="noopener noreferrer">BrasilAPI</a>.
-              Nenhum dado pessoal (nome, CPF/CNPJ, telefone ou recibos) é transmitido.
-            </li>
-            <li>
-              <strong>Verificação de atualizações (Google Play In-App Updates):</strong> ao abrir o aplicativo com internet ativa, ele realiza uma verificação pontual junto à Google Play Store para avisar se existe uma versão mais recente disponível. Nenhum recibo, cadastro ou dado pessoal inserido no app é enviado nessa verificação, que segue a
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
-            </li>
-            <li>
-              <strong>Avaliação na Google Play Store (opcional):</strong> ao escolher avaliar o aplicativo, o Android abre a página oficial do Recibo MEU na Google Play Store, também sujeita à Política de Privacidade do Google.
-            </li>
-          </ul>
-        </section>
+          <h2>4. Permissões e recursos do sistema</h2>
+        </div>
+        <p>Utilizamos apenas o mínimo necessário para o funcionamento seguro do aplicativo:</p>
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="label">Internet e Rede</span>
+            <span class="value">Permissões <code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code> exclusivamente para consulta opcional de CEP via HTTPS e verificação pontual de atualizações na Google Play.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Imagens e Arquivos</span>
+            <span class="value">Seletor nativo do Android (SAF) para escolher logo, assinatura ou backup, e <code>MediaStore</code> para salvar PDFs em <code>Download/Recibos/</code> quando solicitado, sem permissão ampla de armazenamento ou galeria.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Impressão e Envio</span>
+            <span class="value">Impressão direta via <code>PrintManager</code> e compartilhamento temporário seguro via <code>FileProvider</code>.</span>
+          </div>
+        </div>
+      </section>
 
-        <section id="permissoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">⚙️</div>
-            <h2>4. Permissões e recursos do sistema</h2>
+      <section id="seguranca" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
           </div>
-          <p>Utilizamos apenas o mínimo necessário para o funcionamento seguro do aplicativo:</p>
-          <div class="info-grid">
-            <div class="info-tile">
-              <span class="label">Internet e Rede</span>
-              <span class="value">Permissões <code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code> exclusivamente para consulta opcional de CEP via HTTPS e verificação pontual de atualizações na Google Play.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Imagens e Arquivos</span>
-              <span class="value">Seletor nativo do Android (SAF) para escolher logo, assinatura ou backup, e <code>MediaStore</code> para salvar PDFs em <code>Download/Recibos/</code> quando solicitado, sem permissão ampla de armazenamento ou galeria.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Impressão e Envio</span>
-              <span class="value">Impressão direta via <code>PrintManager</code> e compartilhamento temporário seguro via <code>FileProvider</code>.</span>
-            </div>
-          </div>
-        </section>
+          <h2>5. Segurança e proteção dos dados</h2>
+        </div>
+        <p>O <strong>Recibo MEU</strong> aplica múltiplas camadas de segurança diretamente no dispositivo:</p>
+        <ul class="security-list">
+          <li><strong>Criptografia completa em repouso:</strong> o banco de dados local (<strong>SQLCipher</strong>) e todas as mídias (logotipos e assinaturas em <strong>AES-256-GCM</strong>) são cifrados com chaves isoladas protegidas no <strong>Android Keystore</strong>.</li>
+          <li class="accent-green"><strong>PDFs sob demanda sem cache persistente:</strong> os recibos em PDF são renderizados na hora da visualização ou compartilhamento e removidos automaticamente da área temporária ao sair do aplicativo.</li>
+          <li class="accent-teal"><strong>Proteção contra capturas de tela e aprendizado de teclado:</strong> bloqueio padrão de prints, gravações e miniatura nos apps recentes (sempre ativo nos modais de senha de backup), além de desativação de aprendizado preditivo de teclado e coleta de Autofill em campos sensíveis.</li>
+          <li><strong>Exclusão segura no banco local:</strong> o banco opera com <code>PRAGMA secure_delete = ON</code> e sobrescrita de arquivos temporários.</li>
+          <li class="accent-green"><strong>Rede estritamente cifrada e auditoria na restauração:</strong> tráfego HTTP sem criptografia é bloqueado em nível de sistema (<code>cleartextTrafficPermitted="false"</code>) e backups passam por validação de integridade antes de substituir os dados locais.</li>
+        </ul>
 
-        <section id="seguranca" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">🔒</div>
-            <h2>5. Segurança e proteção dos dados</h2>
+        <details class="tech-details">
+          <summary>
+            <span>Resumo técnico para auditoria</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="tech-details-body">
+            <div>&bull; <strong>Banco de dados:</strong> SQLCipher com <code>PRAGMA secure_delete = ON</code> e chave protegida no Android Keystore.</div>
+            <div>&bull; <strong>Mídias locais:</strong> logotipos e assinaturas cifrados em <code>AES-256-GCM</code>.</div>
+            <div>&bull; <strong>Backups portáteis:</strong> derivação de chave via <code>PBKDF2-HMAC-SHA256</code> + criptografia <code>AES-256-GCM</code>.</div>
+            <div>&bull; <strong>Segurança de rede:</strong> <code>cleartextTrafficPermitted="false"</code> (tráfego exclusivamente HTTPS).</div>
+            <div>&bull; <strong>Exportação e atualizações:</strong> <code>MediaStore</code>/SAF para <code>Download/Recibos/</code> e checagem pontual via Google Play In-App Updates.</div>
           </div>
-          <p>O <strong>Recibo MEU</strong> aplica múltiplas camadas de segurança diretamente no dispositivo:</p>
-          <ul class="security-list">
-            <li><strong>Criptografia completa em repouso:</strong> o banco de dados local (<strong>SQLCipher</strong>) e todas as mídias (logotipos e assinaturas em <strong>AES-256-GCM</strong>) são cifrados com chaves isoladas protegidas no <strong>Android Keystore</strong>.</li>
-            <li class="accent-green"><strong>PDFs sob demanda sem cache persistente:</strong> os recibos em PDF são renderizados na hora da visualização ou compartilhamento e removidos automaticamente da área temporária ao sair do aplicativo.</li>
-            <li class="accent-teal"><strong>Proteção contra capturas de tela e aprendizado de teclado:</strong> bloqueio padrão de prints, gravações e miniatura nos apps recentes (sempre ativo nos modais de senha de backup), além de desativação de aprendizado preditivo de teclado e coleta de Autofill em campos sensíveis.</li>
-            <li><strong>Exclusão segura no banco local:</strong> o banco opera com <code>PRAGMA secure_delete = ON</code> e sobrescrita de arquivos temporários.</li>
-            <li class="accent-green"><strong>Rede estritamente cifrada e auditoria na restauração:</strong> tráfego HTTP sem criptografia é bloqueado em nível de sistema (<code>cleartextTrafficPermitted="false"</code>) e backups passam por validação de integridade antes de substituir os dados locais.</li>
-          </ul>
-        </section>
+        </details>
+      </section>
 
-        <section id="backup" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge teal" aria-hidden="true">💾</div>
-            <h2>6. Backup manual e backup do sistema Android</h2>
+      <section id="backup" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge teal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+            </svg>
           </div>
-          <h3>Backup manual portátil (<code>.rmbak</code>)</h3>
-          <p>
-            Em <em>Configurações &gt; Backup e restauração</em>, você pode exportar um arquivo completo contendo banco de dados, logotipos e assinaturas, com proteção por senha (8 a 12 caracteres) via <strong>PBKDF2-HMAC-SHA256</strong> e <strong>AES-256-GCM</strong>.
-          </p>
-          <p class="muted">
-            Como não temos acesso à sua senha nem mantemos cópias em nuvem, guarde o arquivo e a senha em local seguro. Não é possível recuperar backups criptografados sem a senha criada por você.
-          </p>
-          <h3>Backup automático do Android</h3>
-          <p>
-            As regras de <code>Auto Backup</code> do Android incluem <strong>apenas preferências simples de aparência</strong> (tema e layout padrão). Banco de dados, recibos, clientes, assinaturas, logos e PDFs ficam <strong>excluídos</strong> do backup automático do sistema.
-          </p>
-        </section>
+          <h2>6. Backup manual e backup do sistema Android</h2>
+        </div>
+        <h3>Backup manual portátil (<code>.rmbak</code>)</h3>
+        <p>
+          Em <em>Configurações &gt; Backup e restauração</em>, você pode exportar um arquivo completo contendo banco de dados, logotipos e assinaturas, com proteção por senha (8 a 12 caracteres) via <strong>PBKDF2-HMAC-SHA256</strong> e <strong>AES-256-GCM</strong>.
+        </p>
+        <p class="muted">
+          Como não temos acesso à sua senha nem mantemos cópias em nuvem, guarde o arquivo e a senha em local seguro. Não é possível recuperar backups criptografados sem a senha criada por você.
+        </p>
+        <h3>Backup automático do Android</h3>
+        <p>
+          As regras de <code>Auto Backup</code> do Android incluem <strong>apenas preferências simples de aparência</strong> (tema e layout padrão). Banco de dados, recibos, clientes, assinaturas, logos e PDFs ficam <strong>excluídos</strong> do backup automático do sistema.
+        </p>
+      </section>
 
-        <section id="retencao" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">🗑️</div>
-            <h2>7. Retenção e exclusão de dados</h2>
+      <section id="retencao" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
           </div>
-          <p>Você tem controle total sobre seus dados e pode apagá-los a qualquer momento:</p>
-          <ul>
-            <li>Excluindo recibos, pagadores, recebedores ou descrições diretamente no aplicativo;</li>
-            <li>Limpando os dados em <em>Configurações do Android &gt; Aplicativos &gt; Recibo MEU &gt; Armazenamento &gt; Limpar dados</em>;</li>
-            <li>Desinstalando o aplicativo, o que remove definitivamente toda a base local, assinaturas e logotipos.</li>
-          </ul>
-          <p class="muted">
-            PDFs salvos por você em <code>Download/Recibos/</code> (ou em outra pasta), arquivos compartilhados com terceiros e backups <code>.rmbak</code> exportados para pastas externas ou nuvem pessoal ficam sob sua guarda e devem ser gerenciados diretamente nesses locais.
-          </p>
-        </section>
+          <h2>7. Retenção e exclusão de dados</h2>
+        </div>
+        <p>Você tem controle total sobre seus dados e pode apagá-los a qualquer momento:</p>
+        <ul>
+          <li>Excluindo recibos, pagadores, recebedores ou descrições diretamente no aplicativo;</li>
+          <li>Limpando os dados em <em>Configurações do Android &gt; Aplicativos &gt; Recibo MEU &gt; Armazenamento &gt; Limpar dados</em>;</li>
+          <li>Desinstalando o aplicativo, o que remove definitivamente toda a base local, assinaturas e logotipos.</li>
+        </ul>
+        <p class="muted">
+          PDFs salvos por você em <code>Download/Recibos/</code> (ou em outra pasta), arquivos compartilhados com terceiros e backups <code>.rmbak</code> exportados para pastas externas ou nuvem pessoal ficam sob sua guarda e devem ser gerenciados diretamente nesses locais.
+        </p>
+      </section>
 
-        <section id="criancas" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge teal" aria-hidden="true">👨‍👩‍👧</div>
-            <h2>8. Privacidade de crianças e adolescentes</h2>
+      <section id="criancas" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge teal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
           </div>
-          <p>
-            O <strong>Recibo MEU</strong> é um aplicativo utilitário destinado à emissão e organização de recibos comerciais e pessoais. Ele não é direcionado a crianças menores de 13 anos e não coleta intencionalmente dados pessoais de crianças ou adolescentes.
-          </p>
-        </section>
+          <h2>8. Privacidade de crianças e adolescentes</h2>
+        </div>
+        <p>
+          O <strong>Recibo MEU</strong> é um aplicativo utilitário destinado à emissão e organização de recibos comerciais e pessoais. Ele não é direcionado a crianças menores de 13 anos e não coleta intencionalmente dados pessoais de crianças ou adolescentes.
+        </p>
+      </section>
 
-        <section id="alteracoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">📝</div>
-            <h2>9. Alterações nesta Política de Privacidade</h2>
+      <section id="alteracoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
           </div>
-          <p>
-            Esta Política de Privacidade pode ser atualizada periodicamente para acompanhar melhorias no aplicativo ou exigências legais. A versão mais recente estará sempre disponível nesta página com a data de atualização indicada no topo.
-          </p>
-        </section>
+          <h2>9. Alterações nesta Política de Privacidade</h2>
+        </div>
+        <p>
+          Esta Política de Privacidade pode ser atualizada periodicamente para acompanhar melhorias no aplicativo ou exigências legais. A versão mais recente estará sempre disponível nesta página com a data de atualização indicada no topo.
+        </p>
+      </section>
 
-        <section id="contato" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">✉️</div>
-            <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+      <section id="contato" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
           </div>
-          <p>
-            Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD) e as políticas da Google Play, caso tenha dúvidas, sugestões ou solicitações relacionadas à privacidade ou ao funcionamento do <strong>Recibo MEU</strong>, entre em contato com o nosso suporte:
+          <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+        </div>
+        <p>
+          Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD) e as políticas da Google Play, caso tenha dúvidas, sugestões ou solicitações relacionadas à privacidade ou ao funcionamento do <strong>Recibo MEU</strong>, entre em contato com o nosso suporte:
+        </p>
+        <div class="contact-card">
+          <p><strong>Aplicativo:</strong> Recibo MEU (Versão 1.0)</p>
+          <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
+          <p><strong>Nosso Site:</strong> <a href="https://rafaelblack92-design.github.io/" target="_blank" rel="noopener noreferrer">APPs LinsRafa</a></p>
+          <div class="contact-actions">
+            <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Recibo%20MEU&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Recibo%20MEU%0AVers%C3%A3o%3A%201.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              suportelinsrafa@gmail.com
+            </a>
+            <button type="button" class="btn-copy-inline" id="copyEmailCard">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copiar endereço
+            </button>
+          </div>
+          <p class="contact-hint">
+            Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Recibo MEU" e as informações do aplicativo prontas para você escrever a sua mensagem.
           </p>
-          <div class="contact-card">
-            <p><strong>Aplicativo:</strong> Recibo MEU (Versão 1.0)</p>
-            <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
-            <p><strong>GitHub:</strong> <a href="https://github.com/rafaelblack92-design" target="_blank" rel="noopener noreferrer">github.com/rafaelblack92-design</a></p>
-            <div>
-              <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Recibo%20MEU&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Recibo%20MEU%0AVers%C3%A3o%3A%201.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D">
-                ✉️ suportelinsrafa@gmail.com
-              </a>
-            </div>
-            <p class="contact-hint">
-              Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Recibo MEU" e as informações do aplicativo prontas para você escrever a sua mensagem.
-            </p>
-          </div>
-        </section>
-      </article>
+        </div>
+      </section>
 
       <aside class="cross-doc-card" aria-label="Termos de Uso">
         <div>
           <strong>Leia também os Termos de Uso</strong>
-          <p>Entenda as condições de uso do aplicativo, responsabilidade pelos recibos gerados, validade de assinaturas e guarda de backups.</p>
+          <p>Entenda as condições de uso, limites fiscais, validade das assinaturas e responsabilidade sobre os backups.</p>
         </div>
         <a class="cross-doc-btn" href="termos.html">
-          📜 Abrir Termos de Uso &rarr;
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Abrir Termos de Uso &rarr;
         </a>
       </aside>
-    </div>
+    </article>
   </main>
 
   <footer>
@@ -316,6 +478,16 @@
       <a href="termos.html">Termos de Uso</a>
     </div>
   </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    E-mail copiado: suportelinsrafa@gmail.com
+  </div>
 
   <script src="app.js" defer></script>
 </body>
