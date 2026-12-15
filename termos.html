@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.setAttribute("data-theme", savedScheme);
+      }
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#1565C0" />
+  <link rel="canonical" href="https://rafaelblack92-design.github.io/politicas_reciboMEU/termos.html" />
+  <title>Termos de Uso — Recibo MEU</title>
+  <meta name="description" content="Termos de Uso do aplicativo Recibo MEU para Android. Regras de utilização, natureza documental dos recibos, backups locais e responsabilidades." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 288 288'%3E%3Cpath fill='%231565C0' d='M144,16 A128,128 0 1,0 144,272 A128,128 0 1,0 144,16 Z'/%3E%3Cpath fill='%23FFFFFF' d='M84,64 L104,78 L124,64 L144,78 L144,210 L124,224 L104,210 L84,224 Z'/%3E%3Cpath fill='%23C2FBFF' d='M144,78 L164,64 L184,78 L204,64 L204,224 L184,210 L164,224 L144,210 Z'/%3E%3Cpath fill='%2371E2F0' d='M100,98 H144 V116 H100 Z'/%3E%3Cpath fill='%235488A8' d='M144,98 H188 V116 H144 Z'/%3E%3Cpath fill='%23366796' d='M100,130 H144 V140 H100 Z M100,150 H144 V160 H100 Z M100,170 H144 V180 H100 Z'/%3E%3Cpath fill='%23121149' d='M172,130 H188 V140 H172 Z M172,150 H188 V160 H172 Z M172,170 H188 V180 H172 Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 108 108" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#1565C0"/>
+            <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
+            <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
+            <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
+            <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
+            <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
+            <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
+            <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
+          </svg>
+        </span>
+        <span>
+          Recibo MEU
+          <span class="brand-sub">Central Legal</span>
+        </span>
+      </a>
+      <nav class="doc-switch" aria-label="Documentos legais">
+        <a href="index.html">
+          <span class="switch-dot" aria-hidden="true"></span>
+          <span>Política de Privacidade</span>
+        </a>
+        <a href="termos.html" aria-current="page">
+          <span class="switch-dot" aria-hidden="true"></span>
+          <span>Termos de Uso</span>
+        </a>
+      </nav>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Tema</span>
+      </button>
+    </div>
+  </div>
+
+  <header class="hero" id="topo">
+    <div class="hero-inner">
+      <div class="app-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 108 108" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
+          <rect width="108" height="108" fill="#1565C0"/>
+          <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
+          <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
+          <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
+          <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
+          <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
+          <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
+          <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
+        </svg>
+      </div>
+      <h1>Termos de Uso</h1>
+      <p>
+        Condições de utilização, responsabilidades sobre recibos e backups e limites legais do aplicativo
+        <strong>Recibo MEU</strong> para Android.
+      </p>
+      <div class="trust-pills">
+        <span class="pill">📄 Ferramenta Utilitária</span>
+        <span class="pill">📴 Uso 100% Local</span>
+        <span class="pill">⚖️ Legislação Brasileira</span>
+      </div>
+      <div class="meta-bar">
+        Desenvolvedor: <strong>Rafael Sales Lins</strong> &bull; Versão: <strong>1.0</strong> &bull; Atualizado em <strong>Dezembro de 2026</strong>
+      </div>
+    </div>
+    <div class="hero-receipt-edge" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <div class="stack">
+      <div class="summary-card summary-teal">
+        <div class="summary-icon" aria-hidden="true">⚖️</div>
+        <div>
+          <strong>Resumo direto: ferramenta de apoio sob seu total controle</strong>
+          <p>
+            O <strong>Recibo MEU</strong> é um utilitário gratuito e offline-first para criar, organizar e exportar recibos comuns em PDF diretamente no seu aparelho. Ele <strong>não emite Nota Fiscal</strong>, não presta consultoria contábil ou jurídica e não mantém cópia dos seus dados em nuvem — a veracidade dos recibos, o uso adequado das assinaturas e a guarda dos backups são de sua exclusiva responsabilidade.
+          </p>
+        </div>
+      </div>
+
+      <section class="m3-card toc-card" aria-label="Navegação rápida">
+        <p class="section-eyebrow">Navegação rápida</p>
+        <nav class="toc-grid">
+          <a href="#aceitacao">1. Aceitação</a>
+          <a href="#natureza">2. Não é Nota Fiscal</a>
+          <a href="#responsabilidade-dados">3. Conteúdo e uso lícito</a>
+          <a href="#assinatura">4. Assinatura digital</a>
+          <a href="#backup">5. Armazenamento e backup</a>
+          <a href="#exportacao-lgpd">6. Exportação e LGPD</a>
+          <a href="#terceiros">7. Serviços de terceiros</a>
+          <a href="#licenca">8. Licença e propriedade</a>
+          <a href="#disponibilidade">9. Atualizações</a>
+          <a href="#limitacao">10. Limitação de responsabilidade</a>
+          <a href="#alteracoes">11. Alterações</a>
+          <a href="#foro-contato">12. Lei, foro e contato</a>
+        </nav>
+      </section>
+
+      <article class="m3-card">
+        <section id="aceitacao" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge" aria-hidden="true">✅</div>
+            <h2>1. Aceitação dos Termos de Uso</h2>
+          </div>
+          <p>
+            Estes Termos de Uso regulam o acesso e a utilização do aplicativo <strong>Recibo MEU</strong> (pacote <code>com.linsrafa.recibomeu</code>), desenvolvido por <strong>Rafael Sales Lins</strong> para dispositivos Android.
+          </p>
+          <p>
+            Ao instalar, abrir ou utilizar qualquer funcionalidade do aplicativo, você declara estar ciente de como o <strong>Recibo MEU</strong> funciona e concorda integralmente com estes Termos e com a nossa
+            <a href="index.html">Política de Privacidade</a>. Caso não concorde com qualquer condição aqui descrita, não utilize o aplicativo e proceda à sua desinstalação.
+          </p>
+        </section>
+
+        <section id="natureza" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge teal" aria-hidden="true">🧾</div>
+            <h2>2. Natureza do aplicativo (não substitui Nota Fiscal)</h2>
+          </div>
+          <p>
+            O <strong>Recibo MEU</strong> é uma ferramenta utilitária de apoio para redação, formatação em PDF (6 modelos A4, 1 ou 2 vias e emissão em lote/carnê), organização histórica, impressão e compartilhamento de recibos particulares de pagamento.
+          </p>
+          <div class="notice-box teal">
+            <strong>Aviso importante:</strong> o Recibo MEU <strong>não emite Nota Fiscal</strong> (NF-e, NFS-e, NFC-e ou documento fiscal eletrônico equivalente), não se integra à Receita Federal, secretarias de fazenda ou prefeituras e <strong>não substitui obrigações tributárias, fiscais ou contábeis</strong> exigidas por lei.
+          </div>
+          <p class="muted">
+            O aplicativo também não presta consultoria jurídica, financeira ou contábil. Em caso de dúvida sobre a obrigatoriedade de emissão de documento fiscal ou sobre a redação adequada de quitações e contratos, consulte um contador ou advogado.
+          </p>
+        </section>
+
+        <section id="responsabilidade-dados" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge" aria-hidden="true">✍️</div>
+            <h2>3. Conteúdo inserido, conferência e uso lícito</h2>
+          </div>
+          <p>
+            Todas as informações cadastradas e impressas nos recibos — incluindo nomes, razões sociais, CPF/CNPJ, endereços, valores, datas, descrições ("referente a"), formas de pagamento, chaves PIX, dados bancários, logotipos e assinaturas — são fornecidas e revisadas exclusivamente por você.
+          </p>
+          <ul>
+            <li><strong>Validações meramente auxiliares:</strong> recursos automáticos como cálculo de dígitos verificadores de CPF/CNPJ (Módulo 11), formatação de telefone/CEP, resolução de chave PIX e escrita de valor por extenso servem apenas para reduzir erros de digitação. Eles <strong>não atestam a existência real, titularidade ou regularidade cadastral</strong> de pessoas, empresas ou contas bancárias.</li>
+            <li><strong>Conferência obrigatória:</strong> antes de enviar, baixar ou imprimir qualquer recibo ou lote de parcelas, cabe a você conferir valores, datas, dados bancários/PIX e identificação das partes.</li>
+            <li><strong>Proibição de uso ilícito:</strong> é estritamente proibido utilizar o aplicativo para produzir recibos falsos, simulados ou fraudulentos, praticar sonegação fiscal, falsidade ideológica ou qualquer ato contrário à legislação vigente.</li>
+          </ul>
+        </section>
+
+        <section id="assinatura" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge green" aria-hidden="true">🖊️</div>
+            <h2>4. Assinatura desenhada na tela e validade jurídica</h2>
+          </div>
+          <p>
+            O aplicativo permite desenhar assinaturas na tela ou importar imagens de assinatura para o recebedor e, opcionalmente, para o pagador, inserindo a imagem gerada no documento PDF.
+          </p>
+          <ul class="security-list">
+            <li class="accent-teal"><strong>Assinatura eletrônica simples:</strong> a assinatura inserida pelo Recibo MEU constitui uma representação gráfica (assinatura eletrônica simples nos termos da legislação brasileira, como a Lei nº 14.063/2020 e a MP nº 2.200-2/2001).</li>
+            <li><strong>Não possui certificação ICP-Brasil:</strong> o aplicativo não utiliza certificado digital qualificado (ICP-Brasil), carimbo do tempo nem validação biométrica ou de identidade por autoridade certificadora.</li>
+            <li class="accent-green"><strong>Avaliação pelas partes:</strong> cabe exclusivamente às partes envolvidas na transação verificar se o recibo em PDF atende às exigências probatórias, comerciais ou jurídicas do caso concreto.</li>
+          </ul>
+        </section>
+
+        <section id="backup" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge teal" aria-hidden="true">💾</div>
+            <h2>5. Armazenamento local, backups e risco de perda de dados</h2>
+          </div>
+          <p>
+            O <strong>Recibo MEU</strong> funciona em arquitetura <strong>100% offline-first</strong>, sem cadastro de conta, sem sincronização em servidores próprios e sem acesso remoto pelo desenvolvedor.
+          </p>
+          <div class="info-grid">
+            <div class="info-tile">
+              <span class="label">Sem nuvem do desenvolvedor</span>
+              <span class="value">O banco criptografado (SQLCipher), assinaturas e logotipos ficam somente no seu aparelho e são excluídos do Auto Backup do Android.</span>
+            </div>
+            <div class="info-tile">
+              <span class="label">Backup manual (.rmbak)</span>
+              <span class="value">A geração periódica e a guarda segura dos backups <code>.rmbak</code> — bem como da senha criada por você — são de sua exclusiva responsabilidade.</span>
+            </div>
+          </div>
+          <div class="notice-box">
+            <strong>Sem recuperação de senha ou de dados:</strong> o desenvolvedor não possui cópia dos seus recibos nem acesso à senha dos seus backups cifrados. Em caso de perda, roubo, defeito, formatação do aparelho, desinstalação do aplicativo ou esquecimento da senha do arquivo <code>.rmbak</code>, <strong>não é possível recuperar os dados</strong>.
+          </div>
+          <p class="muted">
+            Ao restaurar um backup (<code>.rmbak</code> ou <code>.db</code>), o aplicativo substitui a base atual após verificações de integridade. Certifique-se de importar apenas arquivos confiáveis criados por você.
+          </p>
+        </section>
+
+        <section id="exportacao-lgpd" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge green" aria-hidden="true">📤</div>
+            <h2>6. Exportação, compartilhamento e responsabilidade perante a LGPD</h2>
+          </div>
+          <p>
+            Enquanto mantidos dentro do aplicativo, o banco local e as mídias ficam protegidos por criptografia no dispositivo. Entretanto, ao acionar ações externas — como <strong>Baixar PDF</strong> (em <code>Download/Recibos/</code> ou outra pasta), <strong>Imprimir</strong> ou <strong>Compartilhar</strong> (via WhatsApp, e-mail, nuvem pessoal ou pacote <code>.zip</code>) — os arquivos exportados deixam o ambiente cifrado do aplicativo e passam a ficar sob sua custódia.
+          </p>
+          <p>
+            Como os recibos contêm dados pessoais de terceiros (pagadores e recebedores), você declara-se responsável pelo tratamento, armazenamento e compartilhamento desses documentos em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)</strong>, enviando-os apenas a destinatários legítimos.
+          </p>
+        </section>
+
+        <section id="terceiros" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge" aria-hidden="true">🌐</div>
+            <h2>7. Serviços de terceiros e recursos online opcionais</h2>
+          </div>
+          <p>
+            O aplicativo pode interagir de forma pontual com serviços externos mantidos por terceiros, fora do controle do desenvolvedor:
+          </p>
+          <ul>
+            <li><strong>Consulta de CEP (<a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer">ViaCEP</a> e <a href="https://brasilapi.com.br/" target="_blank" rel="noopener noreferrer">BrasilAPI</a>):</strong> recurso opcional de conveniência para autopreenchimento de endereço. Não garantimos disponibilidade ininterrupta nem precisão dos dados retornados por essas APIs públicas; revise sempre o endereço antes de emitir o recibo.</li>
+            <li><strong>Google Play Store e Google Play In-App Updates:</strong> usados para distribuição, avaliação voluntária e verificação pontual de atualizações disponíveis na abertura do app, regidos pelos Termos de Serviço e pela <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
+            <li><strong>Impressoras e aplicativos de destino:</strong> o comportamento de impressoras conectadas via <code>PrintManager</code> ou de aplicativos escolhidos para compartilhamento (como mensageiros e clientes de e-mail) é de responsabilidade dos respectivos fabricantes e fornecedores.</li>
+          </ul>
+        </section>
+
+        <section id="licenca" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge teal" aria-hidden="true">🔐</div>
+            <h2>8. Licença de uso e propriedade intelectual</h2>
+          </div>
+          <p>
+            O desenvolvedor concede a você uma licença <strong>limitada, gratuita, pessoal, não exclusiva, intransferível e revogável</strong> para instalar e utilizar o <strong>Recibo MEU</strong> em dispositivos Android compatíveis, inclusive em suas atividades profissionais ou comerciais de emissão de recibos.
+          </p>
+          <ul>
+            <li><strong>Propriedade do aplicativo:</strong> o código-fonte, a marca, o logotipo, a identidade visual, os textos e os recursos do Recibo MEU pertencem a <strong>Rafael Sales Lins</strong> e são protegidos pela legislação de propriedade intelectual aplicável.</li>
+            <li><strong>Restrições:</strong> não é permitido copiar, modificar, descompilar, realizar engenharia reversa, remover avisos de direitos autorais, redistribuir ou comercializar o aplicativo como produto próprio sem autorização prévia por escrito.</li>
+            <li><strong>Seus dados e documentos:</strong> todos os cadastros, logotipos, assinaturas inseridos por você e os PDFs gerados permanecem integralmente sob sua titularidade.</li>
+          </ul>
+        </section>
+
+        <section id="disponibilidade" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge" aria-hidden="true">🔄</div>
+            <h2>9. Disponibilidade, atualizações e fornecimento "como está"</h2>
+          </div>
+          <p>
+            O <strong>Recibo MEU</strong> é disponibilizado gratuitamente, no estado em que se encontra (<em>"como está"</em> e <em>"conforme disponível"</em>). Embora sejam aplicadas boas práticas de engenharia, testes automatizados e segurança, não há garantia de funcionamento ininterrupto ou livre de erros em todos os dispositivos, fabricantes ou versões do sistema Android.
+          </p>
+          <p class="muted">
+            O desenvolvedor pode, a qualquer momento, aprimorar, alterar, corrigir, restringir ou descontinuar funcionalidades, bem como lançar novas versões pela Google Play Store. Recomenda-se manter o aplicativo atualizado e realizar backups periódicos antes de atualizações importantes ou troca de aparelho.
+          </p>
+        </section>
+
+        <section id="limitacao" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge green" aria-hidden="true">🛡️</div>
+            <h2>10. Limitação de responsabilidade</h2>
+          </div>
+          <p>
+            Na máxima extensão permitida pela legislação brasileira aplicável, o desenvolvedor não se responsabiliza por danos diretos, indiretos, incidentais, lucros cessantes, autuações fiscais ou prejuízos comerciais decorrentes de:
+          </p>
+          <ul>
+            <li>Erros de digitação, conferência inadequada de valores, datas, CPF/CNPJ, chaves PIX ou dados bancários preenchidos pelo usuário;</li>
+            <li>Uso do recibo comum em substituição indevida a Nota Fiscal ou descumprimento de obrigações tributárias, trabalhistas ou contratuais;</li>
+            <li>Perda de dados causada por ausência de backup, exclusão voluntária, desinstalação, defeito/perda do aparelho ou esquecimento da senha de arquivos <code>.rmbak</code>;</li>
+            <li>Indisponibilidade, lentidão ou imprecisão de serviços de terceiros (ViaCEP, BrasilAPI, Google Play, impressoras ou apps de compartilhamento);</li>
+            <li>Exposição de documentos após exportação/compartilhamento fora do aplicativo ou comprometimento do aparelho do usuário (como uso de dispositivos com <em>root</em>, malware ou ausência de bloqueio de tela).</li>
+          </ul>
+          <p class="muted">
+            Nenhuma disposição destes Termos afasta direitos assegurados de forma irrenunciável pela legislação brasileira vigente, incluindo o Código de Defesa do Consumidor quando aplicável.
+          </p>
+        </section>
+
+        <section id="alteracoes" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge" aria-hidden="true">📝</div>
+            <h2>11. Alterações destes Termos de Uso</h2>
+          </div>
+          <p>
+            Estes Termos de Uso podem ser atualizados periodicamente para acompanhar novas funcionalidades, mudanças técnicas ou adequações legais. A versão vigente estará sempre disponível nesta página, com a data de atualização indicada no topo. O uso continuado do aplicativo após a publicação de alterações indica sua ciência e concordância com os Termos revisados.
+          </p>
+        </section>
+
+        <section id="foro-contato" class="policy-section">
+          <div class="sec-head">
+            <div class="sec-badge green" aria-hidden="true">✉️</div>
+            <h2>12. Legislação aplicável, foro e contato oficial</h2>
+          </div>
+          <p>
+            Estes Termos de Uso são regidos pelas leis da <strong>República Federativa do Brasil</strong>. Quaisquer controvérsias relacionadas ao aplicativo serão dirimidas conforme a legislação brasileira vigente, observando-se o foro competente previsto em lei (incluindo o foro do domicílio do consumidor quando aplicável).
+          </p>
+          <p>
+            Em caso de dúvidas, sugestões ou solicitações relacionadas a estes Termos de Uso ou ao funcionamento do <strong>Recibo MEU</strong>, entre em contato pelo canal oficial:
+          </p>
+          <div class="contact-card">
+            <p><strong>Aplicativo:</strong> Recibo MEU (Versão 1.0)</p>
+            <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/rafaelblack92-design" target="_blank" rel="noopener noreferrer">github.com/rafaelblack92-design</a></p>
+            <div>
+              <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Termos%20de%20Uso%20%E2%80%94%20Recibo%20MEU&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Recibo%20MEU%0AVers%C3%A3o%3A%201.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D">
+                ✉️ suportelinsrafa@gmail.com
+              </a>
+            </div>
+            <p class="contact-hint">
+              Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Termos de Uso — Recibo MEU" e as informações do aplicativo prontas para você escrever a sua mensagem.
+            </p>
+          </div>
+        </section>
+      </article>
+
+      <aside class="cross-doc-card" aria-label="Política de Privacidade">
+        <div>
+          <strong>Consulte também a Política de Privacidade</strong>
+          <p>Veja em detalhes como o Recibo MEU protege seus dados localmente com SQLCipher, AES-256-GCM e arquitetura 100% offline-first.</p>
+        </div>
+        <a class="cross-doc-btn" href="index.html">
+          🛡️ Abrir Política de Privacidade &rarr;
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Recibo MEU — Desenvolvido por Rafael Sales Lins. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="index.html">Política de Privacidade</a>
+      <span aria-hidden="true">&bull;</span>
+      <span>Termos de Uso</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
